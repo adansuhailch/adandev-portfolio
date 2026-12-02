@@ -38,13 +38,19 @@
 
     <!-- Performance -->
     <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- CSS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Neubrutalism type system: Syne (display) / Space Grotesk (headings) / Inter (body) / Space Mono (labels) -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" />
     <link rel="stylesheet" href="/css/main.css" />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
     <!-- Scripts -->
 
@@ -98,8 +104,7 @@
     <header>
         <nav>
             <div class="left" id="logoBox">
-                <img src="https://devimages.vercel.app/images/Portfolio-logo.png" alt="Logo" class="logo"
-                    loading="lazy" />
+                <img src="assets/avatar-small.png" alt="Logo" class="logo" loading="lazy" />
                 <span class="dev-logo">Adan dev<svg xmlns="http://w3.org" width="34" height="24" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
@@ -110,30 +115,42 @@
                 </span>
             </div>
 
-            <button class="hamburger" aria-label="Menu">☰</button>
-            <div class="right">
+            <div class="right" id="navLinks">
                 <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#aboutMe">About Me</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#experience">Experience</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contactMe">Contact Me</a></li>
+                    <li style="--i:0"><a href="#home" data-num="01">Home</a></li>
+                    <li style="--i:1"><a href="#aboutMe" data-num="02">About Me</a></li>
+                    <li style="--i:2"><a href="#services" data-num="03">Services</a></li>
+                    <li style="--i:3"><a href="#experience" data-num="04">Experience</a></li>
+                    <li style="--i:4"><a href="#projects" data-num="05">Projects</a></li>
+                    <li style="--i:5"><a href="#contactMe" data-num="06">Contact Me</a></li>
                 </ul>
             </div>
-        </nav>
 
-        <button id="theme-switch">
-            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3">
-                <path
-                    d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Z" />
-            </svg>
-            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#e3e3e3">
-                <path
-                    d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Z" />
-            </svg>
-        </button>
+            <div class="nav-controls">
+                <button type="button" id="theme-switch" aria-label="Toggle dark mode">
+                    <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px"
+                        fill="currentColor">
+                        <path
+                            d="M480-280q-83 0-141.5-58.5T280-480q0-83 58.5-141.5T480-680q83 0 141.5 58.5T680-480q0 83-58.5 141.5T480-280ZM200-440H40v-80h160v80Zm720 0H760v-80h160v80ZM440-760v-160h80v160h-80Zm0 720v-160h80v160h-80ZM256-650l-101-97 57-59 96 100-52 56Zm492 496-97-101 53-55 101 97-57 59Zm-98-550 97-101 59 57-100 96-56-52ZM154-212l101-97 55 53-97 101-59-57Z" />
+                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" height="22px" viewBox="0 -960 960 960" width="22px"
+                        fill="currentColor">
+                        <path
+                            d="M480-120q-150 0-255-105T120-480q0-150 105-255t255-105q14 0 27.5 1t26.5 3q-41 29-65.5 75.5T444-660q0 90 63 153t153 63q55 0 101-24.5t75-65.5q2 13 3 26.5t1 27.5q0 150-105 255T480-120Z" />
+                    </svg>
+                </button>
+
+                <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false"
+                    aria-controls="navLinks">
+                    <span class="bar bar-1"></span>
+                    <span class="bar bar-2"></span>
+                    <span class="bar bar-3"></span>
+                </button>
+            </div>
+        </nav>
     </header>
+
+    <div class="nav-backdrop" id="navBackdrop"></div>
 
     <main>
         <section class="firstsection" id="home">
@@ -150,7 +167,7 @@
                 </div>
             </div>
             <div class="rightsection">
-                <img src="https://devimages.vercel.app/images/about-me.jpeg" alt="background image" />
+                <img src="assets/portrait.png" alt="Portrait illustration of Hafiz Muhammad Adan" />
             </div>
         </section>
         <hr />
@@ -197,13 +214,13 @@
         <!-- about me section -->
         <section class="about" id="aboutMe">
             <div class="about-content">
-                <h2 class="heading">
-                    About <span style="color: blueviolet">Me</span>
+                <h2 class="section-heading">
+                    About <span class="accent">Me</span>
                 </h2>
                 <h3>Frontend Developer</h3>
                 <p>
                     I am Hafiz Muhammad Adan Suhail, a passionate Frontend Developer
-                    with expertise in HTML, CSS,a little bit of JavaScript,Java and SQL database system. I
+                    with expertise in HTML, CSS,JavaScript,Java and SQL database system. I
                     create visually appealing and user-friendly websites that provide
                     seamless user experiences. With a keen eye for design and attention
                     to detail, I strive to deliver high-quality code and innovative
@@ -215,8 +232,8 @@
 
         <!-- Section services -->
         <section class="services" id="services">
-            <h2 class="heading">
-                My <span style="color: blueviolet">Services</span>
+            <h2 class="section-heading">
+                My <span class="accent">Services</span>
             </h2>
 
             <div class="services-container">
@@ -307,36 +324,32 @@
 
                 <div class="projects-grid">
                     <!-- Project 1: Tag Web -->
-                    <div class="projects-grid">
-                        <!-- Upgraded Ultra-Modern Card 1 -->
-                        <div class="project-card reveal">
-                            <!-- Floating Tags Area -->
-                            <div class="project-tags">
-                                <span class="tag">HTML</span>
-                                <span class="tag">CSS</span>
-                                <span class="tag">Educational</span>
-                            </div>
+                    <div class="project-card reveal">
+                        <!-- Floating Tags Area -->
+                        <div class="project-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">Educational</span>
+                        </div>
 
-                            <div class="project-img">
-                                <img src="https://devimages.vercel.app/images/tag-web.png" alt="Tag Web" />
-                            </div>
+                        <div class="project-img">
+                            <img src="https://devimages.vercel.app/images/tag-web-new.png" alt="Tag Web" />
+                        </div>
 
-                            <div class="project-content">
-                                <h3 class="project-title">Tag Web</h3>
-                                <p class="project-desc">
-                                    A premium responsive academic platform custom-engineered to optimize syntax
-                                    comprehension for engineering and web development disciplines.
-                                </p>
-                            </div>
-                            <div class="project-links">
-                                <a href="https://tag-web.is-cool.dev/" target="_blank" class="project-link demo-btn"><i
-                                        class="fas fa-external-link-alt"></i> Live Demo</a>
-                                <a href="https://github.com/adansuhailch/Tag-web-.git" target="_blank"
-                                    class="project-link code-btn"><i class="fab fa-github"></i> Code</a>
-                            </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Tag Web</h3>
+                            <p class="project-desc">
+                                A premium responsive academic platform custom-engineered to optimize syntax
+                                comprehension for engineering and web development disciplines.
+                            </p>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://tag-web.is-cool.dev/" target="_blank" class="project-link demo-btn"><i
+                                    class="fas fa-external-link-alt"></i> Live Demo</a>
+                            <a href="https://github.com/adansuhailch/Tag-web-.git" target="_blank"
+                                class="project-link code-btn"><i class="fab fa-github"></i> Code</a>
                         </div>
                     </div>
-
 
                     <!-- Project 2: Imagine Dragons -->
                     <div class="project-card reveal">
@@ -440,7 +453,8 @@
                     <!-- All amazing projects -->
                     <div class="project-card reveal">
                         <div class="project-img">
-                            <img src="/assets/All-projects.png" alt="Some More & Amazing Projects" loading="lazy" />
+                            <img src="https://devimages.vercel.app/images/All-projects.png"
+                                alt="Some More & Amazing Projects" loading="lazy" />
                         </div>
                         <div class="project-content">
                             <div class="project-tags">
@@ -468,8 +482,8 @@
             <hr>
         </section>
         <section class="contact-section" id="contactMe">
-            <h2 class="heading">
-                Contact <span style="color: blueviolet">Me!</span>
+            <h2 class="section-heading">
+                Contact <span class="accent">Me!</span>
             </h2>
             <form id="contactForm" name="contact" method="POST" data-netlify="true">
                 <!-- Hidden input for Netlify -->
@@ -494,8 +508,7 @@
     <footer class="site-footer">
         <div class="footer-inner">
             <div class="footer-col-about">
-                <img src="https://devimages.vercel.app/images/about-me.jpeg" alt="Adan" class="footer-avatar"
-                    loading="lazy" />
+                <img src="assets/avatar-small.png" alt="Adan" class="footer-avatar" loading="lazy" />
                 <h3>Hafiz Muhammad Adan</h3>
                 <p class="par">Web Developer • Frontend • Digital Marketer</p>
                 <p class="par">
@@ -512,44 +525,36 @@
                     <li><a href="#contactMe">Contact</a></li>
                 </ul>
             </div>
+            <h2>Follow Me:)</h2>
+            <div class="social-icons">
 
-            <div class="footer-col-contact">
-                <h4>Contact</h4>
-                <p style="font-size: 13px" class="contact">Contact me via gmail</p>
-                <p class="small">
-                    ✉️
-                    <a href="mailto:adansuahilch@gmail.com" target="_blank">adansuahilch@gmail.com</a>
-                </p>
-                <br />
-                <h4>Follow</h4>
-                <div class="social-icons">
+                <a href="https://www.linkedin.com/in/hafiz-adan-suhail-2676a13b8/" target="_blank"
+                    rel="noopener noreferrer" aria-label="LinkedIn" class="icon">
+                    <i class="fa-brands fa-linkedin"></i>
+                </a>
 
-                    <a href="https://www.linkedin.com/in/hafiz-adan-suhail-2676a13b8/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BD%2F6qN1F2TjedwxIfMtwDWw%3D%3D"
-                        target="_blank" aria-label="LinkedIn" class="icon"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/adansuhailch" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+                    class="icon"><i class="fa-brands fa-github"></i></a>
 
-                    <a href="https://github.com/adansuhailch" target="_blank" aria-label="GitHub" class="icon"><i
-                            class="fa-brands fa-github"></i></a>
+                <a href="http://www.youtube.com/@thehellodevs" target="_blank" rel="noopener noreferrer"
+                    aria-label="YouTube" class="icon"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://discord.gg/kKDSCWZfWZ" target="_blank" rel="noopener noreferrer" aria-label="Discord"
+                    class="icon"><i class="fa-brands fa-discord"></i></a>
+                <a href="https://wa.me/923074449331?text=Hi%20Hafiz%20Adan%20Suhail%2C%20I%20checked%20out%20your%20portfolio%20and%20wanted%20to%20connect!"
+                    target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="icon"><i
+                        class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/adansuhailch_13/" target="_blank" rel="noopener noreferrer"
+                    aria-label="Instagram" class="icon"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://open.spotify.com/user/312vcmxn6si567ozqmhq5cttv4ga" target="_blank"
+                    rel="noopener noreferrer" aria-label="Spotify" class="icon"><i class="fa-brands fa-spotify"></i></a>
 
-                    <a href="https://wa.me/923074449331?text=Hi%20Hafiz%20Adan%20Suhail%20i%20want%20to%20appreciate%20you%20and%20want%20a%20source%20code%20of%20%22...%22%20website"
-                        target="_blank" aria-label="whatsapp" class="icon"><i class="fa-brands fa-whatsapp"></i></a>
-
-                    <a href="https://discord.gg/kKDSCWZfWZ" target="_blank" aria-label="Discord" class="icon"><i
-                            class="fa-brands fa-discord"></i></a>
-                    <a href="http://www.youtube.com/@thehellodevs" target="_blank" aria-label="YouTube" class="icon"><i
-                            class="fa-brands fa-youtube"></i></a>
-                    <a href="https://open.spotify.com/user/312vcmxn6si567ozqmhq5cttv4ga?si=c94043df239e4aa0"
-                        target="_blank" aria-label="Spotify" class="icon">
-                        <i class="fa-brands fa-spotify"></i>
-                    </a>
-                    <a href="https://www.instagram.com/adansuhailch13/?__pwa=1#" target="_blank" aria-label="Instagram"
-                        class="icon"><i class="fa-brands fa-instagram"></i></a>
-                </div>
             </div>
+        </div>
         </div>
 
         <div class="footer-bottom">
             <p>© Hafiz Muhammad Adan. All rights reserved.</p>
-            <p class="muted small">Designed with HTML, CSS and a little JS</p>
+            <p>Designed with HTML, CSS and a little JS</p>
         </div>
     </footer>
 
@@ -647,14 +652,64 @@
 
     </script>
 
-    <!-- Hamburger  -->
+    <!-- Hamburger / mobile nav panel -->
     <script>
-        const hamburger = document.querySelector(".hamburger");
-        const navRight = document.querySelector(".right");
-        hamburger.addEventListener("click", () => {
-            // icon change
-            navRight.classList.toggle("active");
-        });
+        (function () {
+            const hamburger = document.getElementById("hamburgerBtn");
+            const navLinks = document.getElementById("navLinks");
+            const backdrop = document.getElementById("navBackdrop");
+            const body = document.body;
+
+            let isOpen = false;
+
+            function openMenu() {
+                isOpen = true;
+                navLinks.classList.add("active");
+                hamburger.classList.add("active");
+                backdrop.classList.add("active");
+                hamburger.setAttribute("aria-expanded", "true");
+                body.classList.add("nav-open");
+            }
+
+            function closeMenu() {
+                isOpen = false;
+                navLinks.classList.remove("active");
+                hamburger.classList.remove("active");
+                backdrop.classList.remove("active");
+                hamburger.setAttribute("aria-expanded", "false");
+                body.classList.remove("nav-open");
+            }
+
+            // Explicit state flag (rather than re-reading the DOM class) so
+            // the hamburger reliably closes the menu on a second tap, every
+            // single time, on every device.
+            hamburger.addEventListener("click", function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if (isOpen) {
+                    closeMenu();
+                } else {
+                    openMenu();
+                }
+            });
+
+            backdrop.addEventListener("click", closeMenu);
+
+            // Close when a link is tapped
+            navLinks.querySelectorAll("a").forEach((a) => {
+                a.addEventListener("click", closeMenu);
+            });
+
+            // Close on Escape
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closeMenu();
+            });
+
+            // If the viewport grows back to desktop size, make sure the panel resets
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 768) closeMenu();
+            });
+        })();
     </script>
 
     <!-- Small script to set current year -->

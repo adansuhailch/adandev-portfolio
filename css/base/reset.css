@@ -1,39 +1,72 @@
+/* ============================================================
+   RESET — normalize browser defaults before anything else
+   ============================================================ */
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 ::selection {
-    background: #8B5CF6;
-    color: #FFFFFF;
+  background: #8B5CF6;
+  color: #FFFFFF;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
-    background: #010125;
-    color: #f5f5f5;
-    font-family: "Inter", sans-serif;
-    line-height: 1.6;
-    padding-top: 80px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100vw;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+}
 
-html,
-body {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    width: 100%;
-    overflow-x: clip;
-    /* better than hidden */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+hr {
+  border: none;
+  border-top: var(--border);
+  width: 100%;
+  margin: 0;
+}
+
+/* Visible focus ring everywhere — never remove this */
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
 }

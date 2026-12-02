@@ -1,0 +1,8 @@
+/* ============================================================
+   SECTION DIVIDERS — the thick rules between sections
+   (main > hr). Part of the neubrutalist "exposed structure".
+   ============================================================ */
+main > hr {
+  border-top: var(--border-thick);
+  margin: 0;
+}

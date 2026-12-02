@@ -1,148 +1,98 @@
-/* Lading progresstartup */
+/* ============================================================
+   PAGE LOADER
+   ============================================================ */
 #loader {
-    position: fixed;
-    inset: 0;
-    background: #0d1117;
-    z-index: 999999;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    transition: opacity 0.8s ease,
-        visibility 0.8s ease;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: var(--ink);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 #loader.hide {
-    opacity: 0;
-    visibility: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .loader-content {
-    width: 90%;
-    max-width: 500px;
-    text-align: center;
-    color: white;
-    z-index: 2;
+  text-align: center;
+  width: min(90vw, 360px);
 }
 
-/* Logo */
+.logo-container {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
 
 .logo-name {
-    font-size: 4rem;
-    font-weight: 800;
-    letter-spacing: 6px;
-    color: #fffafa;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2rem;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--bg);
 }
 
-/* Terminal */
+.logo-name svg {
+  width: 1.6rem;
+  color: var(--yellow);
+}
 
 .terminal {
-    background: rgba(255, 255, 255, 0.05);
-
-    backdrop-filter: blur(15px);
-
-    border: 1px solid rgba(255, 255, 255, 0.1);
-
-    border-radius: 16px;
-
-    margin: 30px 0;
-
-    overflow: hidden;
+  background: #000;
+  border: 3px solid var(--yellow);
+  box-shadow: 5px 5px 0 0 var(--yellow);
+  text-align: left;
+  margin-bottom: 1.25rem;
 }
 
 .terminal-header {
-    display: flex;
-    gap: 8px;
-
-    padding: 15px;
-
-    background: rgba(255, 255, 255, 0.05);
+  display: flex;
+  gap: 6px;
+  padding: 8px 10px;
+  border-bottom: 2px solid var(--yellow);
 }
 
 .terminal-header span {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-}
-
-.terminal-header span:nth-child(1) {
-    background: #ff5f57;
-}
-
-.terminal-header span:nth-child(2) {
-    background: #febc2e;
-}
-
-.terminal-header span:nth-child(3) {
-    background: #28c840;
+  width: 10px;
+  height: 10px;
+  background: var(--yellow);
+  display: inline-block;
 }
 
 .terminal-body {
-    padding: 20px;
-
-    text-align: left;
-
-    font-family: monospace;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--green);
 }
 
 .typing-line {
-    opacity: 0;
-    margin: 10px 0;
-    animation: fadeIn 0.5s forwards;
+  margin-bottom: 0.4rem;
 }
-
-body:not(.darkmode) .typing-line {
-    color: #fffafa;
-}
-
-
-.typing-line:nth-child(1) {
-    animation-delay: 0.89s;
-}
-
-.typing-line:nth-child(2) {
-    animation-delay: 1.20s;
-}
-
-.typing-line:nth-child(3) {
-    animation-delay: 2s;
-}
-
-.typing-line:nth-child(4) {
-    animation-delay: 2.30s;
-}
-
-@keyframes fadeIn {
-    to {
-        opacity: 1;
-    }
-}
-
-/* Progress */
 
 .progress-wrapper {
-    height: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 30px;
-    overflow: hidden;
+  height: 18px;
+  border: 2px solid var(--yellow);
+  background: #000;
 }
 
 .progress-bar {
-    width: 0%;
-
-    height: 100%;
-
-    border-radius: 30px;
-
-    background: linear-gradient(90deg,
-            #94a3b8,
-            #94a3b8);
+  height: 100%;
+  width: 0%;
+  background: var(--yellow);
+  transition: width 0.08s linear;
 }
 
 .percentage {
-    margin-top: 15px;
-
-    font-weight: bold;
-
-    color: #94a3b8;
+  margin-top: 0.6rem;
+  font-family: var(--font-mono);
+  color: var(--yellow);
 }

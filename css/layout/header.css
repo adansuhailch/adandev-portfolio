@@ -1,93 +1,49 @@
+/* ============================================================
+   HEADER — brand / logo only (.left, .logo, .dev-logo)
+   Nothing else is allowed in this file.
+   ============================================================ */
 .left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: white;
-    font-size: 18px;
-    font-weight: 600;
-    cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
 }
 
 .logo {
-    width: 42px;
-    height: 42px;
-    object-fit: contain;
-    transition: all 0.4s ease;
-    border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  background: var(--surface);
 }
 
-/* text animation */
-.left span {
-    position: relative;
-    transition: color 0.4s ease;
+.dev-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
-/* underline animation */
-.left span::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -4px;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, #7f5cff, #b084ff);
-    transition: width 0.4s ease;
-}
-
-/* 🔥 HOVER EFFECT */
-.left:hover .logo {
-    transform: rotate(-8deg) scale(1.15);
-    filter: drop-shadow(0 0 10px rgba(127, 92, 255, 0.8));
-}
-
-.left:hover span {
-    color: #b084ff;
-}
-
-.left:hover span::after {
-    width: 100%;
-}
-
-@keyframes float {
-    0% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-4px);
-    }
-
-    100% {
-        transform: translateY(0);
-    }
-}
-
-.logo {
-    animation: float 3s ease-in-out infinite;
-}
-
-/* Mobile devices */
-@media (max-width: 768px) {
-
-    .left:active .logo,
-    .left:focus .logo {
-        transform: scale(1.15);
-        filter: drop-shadow(0 0 12px rgba(127, 92, 255, 0.8));
-    }
-
-    .left:active span,
-    .left:focus span {
-        color: #b084ff;
-    }
-
-    .left:active span::after,
-    .left:focus span::after {
-        width: 100%;
-    }
+.dev-logo svg {
+  width: 3rem;
+  height: auto;
+  color: var(--accent);
 }
 
 @media (max-width: 768px) {
-    .logo {
-        filter: drop-shadow(0 0 8px rgba(127, 92, 255, 0.5));
-    }
+  .logo { width: 34px; height: 34px; }
+  .dev-logo { font-size: 0.95rem; }
+  .left span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+}
+
+/* Very small phones: keep just the mark, drop the wordmark text
+   so the nav never gets cramped against the controls cluster */
+@media (max-width: 380px) {
+  .dev-logo { font-size: 0; }
+  .dev-logo svg { width: 1.5rem; }
 }

@@ -1,30 +1,50 @@
-@import url(https://fonts.googleapis.com/css?family=Space+Grotesk:300,regular,500,600,700);
-@import url(https://fonts.googleapis.com/css?family=Roboto:100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic);
-
-h1,
-h2,
-h3 {
-    font-family: 'Space Grotesk', sans-serif;
+/* ============================================================
+   TYPOGRAPHY — Syne (display) / Space Grotesk (headings) /
+   Inter (body) / Space Mono (labels, tags, meta)
+   ============================================================ */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
-.vertical-tittle,
-.vertical-desc,
-.project-desc,
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+h3 { font-size: clamp(1.2rem, 2.5vw, 1.5rem); }
+
 p {
-    font-family: 'Space Grotesk', 'Roboto', "Inter", sans-serif;
-
+  color: var(--ink-soft);
+  font-size: 1rem;
 }
 
-
-.dev-name {
-    color: blueviolet;
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-transform: uppercase;
+  display: inline-block;
+  margin-bottom: 2.5rem;
 }
 
-body:not(.darkmode) .dev-name {
-    color: #8a2be2;
+.section-heading .accent {
+  color: var(--ink);
+  background: var(--yellow);
+  padding: 0 0.3em;
+  box-shadow: var(--shadow-sm);
+  border: var(--border);
 }
 
-#dev-profession {
-    color: blueviolet;
-    font-weight: 600;
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.tag, .pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }

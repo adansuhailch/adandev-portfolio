@@ -1,7 +1,7 @@
 let darkmode = localStorage.getItem('darkmode')
 const themeSwitch = document.querySelector('#theme-switch')
 
-const eneableDarkmode = () => {
+const enableDarkmode = () => {
     document.body.classList.add('darkmode')
     localStorage.setItem('darkmode', 'active')
 
@@ -13,14 +13,14 @@ const disableDarkmode = () => {
 }
 
 if (darkmode === 'active') {
-    eneableDarkmode()
+    enableDarkmode()
 }
 
 
 themeSwitch.addEventListener("click", () => {
     darkmode = localStorage.getItem('darkmode')
 
-    darkmode !== 'active' ? eneableDarkmode() : disableDarkmode()
+    darkmode !== 'active' ? enableDarkmode() : disableDarkmode()
 })
 
 // loading animation code start before the page is loaded

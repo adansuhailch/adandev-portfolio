@@ -1,7 +1,7 @@
-/* Base stypes  jo sab se phla anay hain */
-@import url('base/typography.css');
+/* Base styles - must load first */
 @import url('base/variable.css');
 @import url('base/reset.css');
+@import url('base/typography.css');
 
 /* Layout styles */
 @import url('layout/main-loader.css');
@@ -10,16 +10,18 @@
 @import url('layout/footer.css');
 @import url('layout/css-of-darkmode.css');
 
-/* Components styles */
+/* Components */
 @import url('components/hero-banner.css');
 @import url('components/buttons.css');
 @import url('components/infinite-scroller.css');
 @import url('components/project-cards.css');
 @import url('components/contact-form.css');
-@import url('components/responsive.css');
 
-/* Section styles */
+/* Sections */
 @import url('section/first-section.css');
-@import url('section/experience-section.css');
 @import url('section/right-section.css');
+@import url('section/experience-section.css');
 @import url('section/service-section.css');
+
+/* Global responsive overrides - must load LAST so it can win */
+@import url('components/responsive.css');

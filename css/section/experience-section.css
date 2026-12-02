@@ -1,66 +1,56 @@
-/* experience section */
+/* ============================================================
+   EXPERIENCE (.experience-section, .box, .vertical-lines)
+   ============================================================ */
 .experience-section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 40px 6vw;
+  padding: 5rem 5vw;
+  max-width: var(--container-w);
+  margin: 0 auto;
+  text-align: center;
 }
 
+.experience-section .text-gray {
+  font-family: var(--font-mono);
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
 
 .experience-section h1 {
-    font-size: clamp(1.8rem, 3vw, 2.6rem);
-    margin-bottom: 40px;
+  margin: 0.5rem 0 3rem;
 }
 
 .experience-section .box {
-    display: flex;
-    justify-content: space-between;
-    gap: 40px;
-    position: relative;
-    flex-wrap: wrap;
-}
-
-.experience-section .box::before {
-    content: "";
-    position: absolute;
-    top: 25px;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: #f5f5f5;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gap);
+  text-align: left;
 }
 
 .vertical-lines {
-    position: relative;
-    width: 220px;
-    padding-top: 85px;
+  background: var(--surface);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+  position: relative;
 }
 
-.vertical-lines::before {
-    content: "";
-    position: absolute;
-    top: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 2px;
-    height: 60px;
-    background: #fff;
-}
-
-.image-top {
-    width: 50px;
-    position: absolute;
-    top: -23px;
-    left: 50%;
-    transform: translateX(-50%);
+.vertical-lines .image-top {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border: var(--border-thin);
+  background: var(--bg);
+  padding: 6px;
+  margin-bottom: 1rem;
 }
 
 .vertical-tittle {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 8px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  margin-bottom: 0.5rem;
 }
 
 .vertical-desc {
-    font-size: 0.8rem;
-    color: #ccc;
+  font-size: 0.92rem;
+  font-style: italic;
 }

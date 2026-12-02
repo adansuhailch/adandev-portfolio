@@ -1,0 +1,109 @@
+/* ============================================================
+   GLOBAL RESPONSIVE RULES
+   Component-specific breakpoints live next to their component
+   (hero in first-section.css, footer in footer.css, mobile nav
+   panel in right-section.css). This file holds page-wide,
+   cross-section adjustments for each size band:
+     1024px -> small laptops / tablets landscape
+      768px -> tablets portrait
+      480px -> phones
+      380px -> small phones
+   ============================================================ */
+
+/* ---------- Small laptop / tablet landscape ---------- */
+@media (max-width: 1024px) {
+  .services,
+  .about,
+  .experience-section,
+  #projects .container,
+  .contact-section {
+    padding-left: 4vw;
+    padding-right: 4vw;
+  }
+
+  .services-container,
+  .experience-section .box,
+  .projects-grid {
+    gap: 1.1rem;
+  }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 768px) {
+  .services,
+  .about,
+  .experience-section,
+  #projects .container,
+  .contact-section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .section-heading {
+    margin-bottom: 1.75rem;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 480px) {
+  :root {
+    --shadow: 4px 4px 0 0 var(--ink);
+    --shadow-lg: 6px 6px 0 0 var(--ink);
+    --shadow-xl: 9px 9px 0 0 var(--ink);
+    --gap: 1.1rem;
+  }
+
+  .services,
+  .about,
+  .experience-section,
+  #projects .container,
+  .contact-section {
+    padding-left: 5vw;
+    padding-right: 5vw;
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  /* Tighten grid minimums so a single narrow column never
+     forces horizontal overflow on small phones */
+  .services-container { grid-template-columns: 1fr; }
+  .experience-section .box { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+
+  h1 { font-size: clamp(1.8rem, 8vw, 2.4rem); }
+  h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 380px) {
+  .services,
+  .about,
+  .experience-section,
+  #projects .container,
+  .contact-section,
+  .site-footer {
+    padding-left: 5.5vw;
+    padding-right: 5.5vw;
+  }
+
+  .leftsection .dev-name {
+    font-size: 1.6rem;
+    padding: 0.15em 0.25em;
+  }
+
+  .services-box,
+  .vertical-lines,
+  section.card {
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* ---------- Respect reduced-motion preference everywhere ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

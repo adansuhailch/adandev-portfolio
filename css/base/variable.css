@@ -1,18 +1,62 @@
-/* For dark mode i hope :) */
+/* ============================================================
+   NEUBRUTALISM DESIGN TOKENS
+   Single source of truth. Change a value here, the whole site
+   updates. Never hardcode a border/shadow/color anywhere else.
+   ============================================================ */
 :root {
-    --bg-surface: #010125;
-    --primary: #8b5cf6;
-    --text-muted: #9ca3af;
-    --border: rgba(255, 255, 255, 0.1);
+  /* --- Core palette (light / default) --- */
+  --bg: #f7f5ec;
+  --surface: #FFFFFF;
+  --ink: #080c16;
+  --ink-soft: #3A3A3A;
+
+  --yellow: #FFD23F;
+  --pink: #FF6B6B;
+  --blue: #74B9FF;
+  --green: #88D498;
+  --orange: #FFA552;
+  --lavender: #B8A9FA;
+
+  --accent: var(--pink);
+  --accent-2: var(--blue);
+
+  /* --- Structure tokens --- */
+  --border-thin: 2px solid var(--ink);
+  --border: 2px solid var(--ink);
+  --border-thick: 4px solid var(--ink);
+  --radius: 0px;
+
+  /* --- Hard shadow tokens (offset, zero blur, always) --- */
+  --shadow-sm: 3px 3px 0 0 var(--ink);
+  --shadow: 5px 5px 0 0 var(--ink);
+  --shadow-lg: 8px 8px 0 0 var(--ink);
+  --shadow-xl: 12px 12px 0 0 var(--ink);
+
+  /* --- Type --- */
+  --font-display: 'Syne', sans-serif;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  /* --- Layout --- */
+  --container-w: 1180px;
+  --gap: 1.5rem;
+  --nav-h: 84px;
 }
 
-/* light mode */
-:root {
-    --bg: #f2f2f5;
-    --card-bg: #ffffff;
-    --text: #20232a;
-    --text-muted: #6b7280;
-    --primary: #7c3aed;
-    --border: #d6d6e0;
-    --footer: #2c3e50;
+/* --- Dark mode: same grammar, inverted base --- */
+body.darkmode {
+  --bg: #141414;
+  --surface: #1E1E1E;
+  --ink: #F7F5EC;
+  --footer: #080c16;
+  --footer-par: #080c16;
+  --ink-soft: #C9C9C9;
+
+  --yellow: #b7921a;
+  --pink: #FF8787;
+  --blue: #64a1df;
+  --green: #9fe0b69c;
+  --orange: #FFB877;
+  --lavender: #CBC0FF;
 }

@@ -1,102 +1,128 @@
-/* Navbar */
+/* ============================================================
+   NAVBAR — the <nav> bar itself, the link list, and the
+   hamburger BUTTON (icon + morph animation only). The mobile
+   slide-in panel + backdrop styling lives in right-section.css.
+   ============================================================ */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 999;
+}
+
 nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 6vw;
-    height: auto;
-    min-height: 80px;
-    background: #0b0b45;
-    flex-wrap: wrap;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    z-index: 999;
-}
-
-@media (max-width: 768px) {
-
-    nav,
-    .firstsection,
-    .services,
-    .projects,
-    main hr {
-        padding-left: 4vw;
-        padding-right: 4vw;
-    }
-}
-
-.left {
-    font-size: 1.4rem;
-    font-weight: 600;
-}
-
-@media (max-width: 768px) {
-    .left {
-        font-size: 1rem;
-        max-width: 100%;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-    }
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: var(--nav-h);
+  padding: 0 5vw;
+  background: var(--bg);
+  border-bottom: var(--border);
 }
 
 nav ul {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-nav ul li {
-    list-style: none;
+  display: flex;
+  gap: 1.75rem;
+  align-items: center;
 }
 
 nav ul li a {
-    text-decoration: none;
-    color: #fff;
-    font-size: 0.95rem;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  position: relative;
+  padding: 0.2rem 0;
 }
 
-nav ul li a:hover {
-    color: #9c97f1;
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.2s ease;
 }
 
-.dev-logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-family: 'poppins', sans-serif;
-    font-weight: 900;
-    font-size: 1.25em;
-    color: #9c97f1;
-    cursor: pointer;
+nav ul li a:hover::after {
+  width: 100%;
 }
 
-.dev-logo svg {
-    color: #9c97f1;
-    transition: all 0.4s ease;
-    width: 3.25rem;
-    height: auto;
-
+/* --- Controls cluster: theme switch + hamburger, always together --- */
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.dev-logo:hover svg {
-    color: #b084ff;
-    transform: scale(1.2);
-}
-
-/* Hamburger menu */
+/* --- Hamburger button: 3 bars that morph into a clear, bold X ---
+   Built with absolute-positioned bars (not flex+gap) so the exact
+   pixel math is explicit and guaranteed to line up into a real X,
+   not an approximation. */
 .hamburger {
-    display: none;
-    font-size: 1.5rem;
-    background: none;
-    border: none;
-    color: white;
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    cursor: pointer;
-    z-index: 1001;
+  display: none;
+  position: relative;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  background: var(--yellow);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+}
+
+.hamburger .bar {
+  position: absolute;
+  left: 50%;
+  width: 22px;
+  height: 3px;
+  background: var(--ink);
+  border-radius: 1px;
+  transform: translateX(-50%);
+  transition: top 0.25s ease, transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* Inner box is 44px minus the 3px border each side = 38px tall,
+   so the vertical center sits at 19px. Bars are 3px tall and spaced
+   8px apart center-to-center - exact math, not an eyeballed guess. */
+.hamburger .bar-1 { top: 9.5px; }
+.hamburger .bar-2 { top: 17.5px; }
+.hamburger .bar-3 { top: 25.5px; }
+
+.hamburger:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+
+.hamburger:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+/* Open state: unmistakably different color + a big, clean X.
+   Both bars move to the exact same "top" and rotate opposite ways,
+   so their centers coincide perfectly - this cannot render as
+   anything but a clean X. */
+.hamburger.active {
+  background: var(--pink);
+}
+
+.hamburger.active .bar-1 {
+  top: 17.5px;
+  transform: translateX(-50%) rotate(45deg);
+}
+.hamburger.active .bar-2 {
+  opacity: 0;
+}
+.hamburger.active .bar-3 {
+  top: 17.5px;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 4vw; }
+  .hamburger { display: block; }
 }
